@@ -1,25 +1,52 @@
-# BBs Site Template
+# BBs Site Template — volledige documentatie
 
-Starter-template voor alle BBs HTML-sites, gebouwd volgens de eigen code-standaard met maximale omzetsnelheid richting WordPress/CrocoBuilder. Nieuw project of nieuwe klant: klik **Use this template** bovenaan en noem de repo naar de site.
+Dit is het uitgebreide dossier van het starter-template voor BBs HTML-sites. De korte gebruiksaanwijzing staat op **main**; deze docs-branch (readme) houdt nieuwe sites schoon, want **Use this template kopieert alleen de default branch**.
 
-## Structuur
+## Waarom dit template
 
-- index.html — semantische one-pager (hero, diensten, over, FAQ, contact); placeholders tussen [blokhaken] vervangen
-- css/style.css — één centraal stijlblad; alle kleuren, typografie en spacing in :root, component-classes volgens BEM
-- AGENTS.md — de code-standaard als bron van waarheid voor alle AI-tools (Copilot, Cursor, Mistral Code CLI, Cline, Vibe)
-- .github/copilot-instructions.md en .cursor/rules/ — verwijzen naar AGENTS.md
-- .devcontainer/ — Codespaces werkt meteen; preview via python3 -m http.server 8000
-- .pages.yml.example — voorbeeldconfig voor Pages CMS; hernoemen naar .pages.yml en de GitHub App installeren om de site klantbewerkbaar te maken
-- llm.txt, robots.txt, 404.html
+De basis volgt drie pijlers (CrocoBuilder-ready):
 
-## Workflow per nieuwe site
+1. **Semantische HTML5 zonder onnodige wrappers** — section, header, nav, article en footer met precies één container-div (Flex/Grid) per onderdeel. Komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen (en Spectra/Divi 5).
+2. **Eén centraal CSS-bestand** — alle kleuren, fonts, radius en spacing bovenaan in :root; elk onderdeel een herbruikbare BEM-class. Importeer dit bestand in CrocoBuilder Global Style Tools en alles is visueel bewerkbaar.
+3. **Geen Tailwind-utility-soep of inline styles** — schone component-classes zetten veel sneller om naar visueel bewerkbare stijlregels.
 
-1. Use this template, repo genoemd naar de klant of site.
-2. Cloudflare Pages koppelen via de GitHub Git-integratie: main is productie, elke branch of PR krijgt een eigen preview-URL.
-3. Domein koppelen in de Cloudflare DNS.
-4. Optioneel: .pages.yml activeren, Pages CMS GitHub App installeren en de klant per e-mail uitnodigen.
-5. Later richting WordPress? Volg de CrocoBuilder-workflow in AGENTS.md: eerst Global Style Tools, dan Novamira voor assets en basisstructuur, daarna MCP voor header, footer en secties.
+## Structuur, bestand voor bestand
+
+- **index.html** — semantische one-pager (hero, diensten, over, FAQ als native details/summary, contact). Vervang de placeholders tussen [blokhaken] door de echte content.
+- **css/style.css** — één centraal stijlblad: :root-variabelen bovenaan, BEM-classes (blok__element--modifier), basisstijlen voor header/nav/hero/secties/kaarten/FAQ/knoppen/footer.
+- **AGENTS.md** — de code-standaard als bron van waarheid voor alle AI-tools (zie hieronder).
+- **.github/copilot-instructions.md** en **.cursor/rules/** — verwijzen alleen naar AGENTS.md; regels wijzig je dus op één plek.
+- **.devcontainer/devcontainer.json** — Codespaces opent meteen met een preview-poort (8000).
+- **.pages.yml.example** — Pages CMS-config voor klantbewerkingen; hernoemen naar .pages.yml en de GitHub App installeren (schema checken op pagescms.org/docs/configuration/).
+- **llm.txt** — korte omschrijving van de site voor AI-assistenten en vindbaarheid.
+- **robots.txt**, **404.html** (noindex, linkt terug naar start), **.gitignore**.
+
+## Nieuwe site starten, stap voor stap
+
+1. Op de template-repo: **Use this template** -> repo vernoemen naar klant of site.
+2. Repo naar Cloudflare Pages: Dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git. Build-commando: geen; output-map: leeg (platte HTML). Production branch: main.
+3. Elke branch of PR krijgt automatisch een preview-URL; alleen main gaat naar productie.
+4. Custom domein: in de Cloudflare DNS een CNAME naar <project>.pages.dev, of de domein-koppeling in het Pages-project.
+5. Optioneel Pages CMS (klant bewerkt zelf): .pages.yml.example hernoemen naar .pages.yml, Pages CMS GitHub App op de repo installeren, klant per e-mail uitnodigen als collaborator. Content en media mag de klant; opbouw en config blijven bij Ben.
+
+Preview in Codespaces (of lokaal): python3 -m http.server 8000 en poort 8000 openen.
+
+Later richting WordPress? Volg de omzet-workflow hieronder.
+
+## Omzetting naar WordPress/CrocoBuilder
+
+1. **Design system eerst**: importeer de :root-variabelen en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP) zodat styling direct visueel bewerkbaar is.
+2. **Assets en basisstructuur via Novamira**: afbeeldingen naar de WordPress Media Library, daarna pagina's en eventuele JetEngine CPT's aanmaken.
+3. **Header, footer en secties via MCP**: header en footer eerst als globale templates via de CrocoBuilder Theme Builder, daarna per pagina de HTML-secties omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
 
 ## AI-werkafspraken
 
-Alle tools lezen AGENTS.md. Nooit twee tools tegelijk op dezelfde repo. Eerst een audit, daarna een fix, push pas na akkoord.
+- **AGENTS.md** is de enige bron van waarheid voor de code-standaard; Copilot, Cursor, Mistral Code CLI, Cline en Vibe lezen die.
+- Nooit twee AI-tools tegelijk op dezelfde repo.
+- Eerst een audit (alleen rapporteren), daarna een fix met diff per wijziging; niets pushen zonder akkoord.
+- Eén klus = één branch; merge pas na controle.
+
+## Snel branchen (zoals deze readme-branch)
+
+Web: klik op de branch-dropdown linksboven, typ de naam, kies Create branch from main.
+Terminal: git checkout -b <naam> en git push -u origin <naam>.
