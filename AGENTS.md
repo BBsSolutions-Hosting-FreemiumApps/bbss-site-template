@@ -4,7 +4,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 ## HTML-code-basis (CrocoBuilder-ready)
 
-1. **Semantische HTML5 zonder onnodige wrappers.** Gebruik section, header, nav, article en footer, met per onderdeel precies één container-div (Flex of Grid) erin. Dit komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen (en met Spectra- en Divi 5-containers).
+1. **Semantische HTML5 zonder onnodige wrappers.** Gebruik section, header, nav, article en footer. Geef secties, header en footer precies één .container voor de contentbreedte en gebruik daarbinnen alleen een extra Flex- of Grid-div waar de layout dat vereist, zoals .cards, .reviews en .faq. Dit komt overeen met CrocoBuilder Block- en Grid-elementen (en met Spectra- en Divi 5-containers).
 2. **Eén centraal CSS-bestand met design tokens.** Alle styling zit in css/style.css. Kleuren, typografie, radius en spacing staan als tokens bovenaan in :root, inclusief de tekst-op-kleur-tokens (--color-on-primary, --color-on-accent: accentkleur is licht en vraagt donkere tekst) en de twee rand-tokens (--color-border voor decoratieve randen, --color-border-strong, minimaal 3:1, voor betekenisdragende randen). Voor een nieuwe klant pas je alléén het token-blok aan.
 3. **Geen Tailwind-utility-soep en geen inline styles.** Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels.
 
@@ -14,7 +14,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 - Heading-regels: precies één h1 per pagina, in de hero (one-pager) of in .page-header (subpagina's). Niveaus volgen de structuur (sectietitel h2, kaarttitel h3), de grootte komt uit de class; niveaus nooit overslaan.
 - Elke klikbare actie krijgt expliciete knop-classes (btn btn--primary), ook de navigatie-CTA. Tekstkleur via de on-tokens.
 - Optioneel reviews-blok tussen diensten en over: klantquotes als figure/blockquote met figcaption.
-- Responsive: op smalle schermen alleen de --space-section-token overschrijven; de navigatie-CTA blijft op mobiel altijd zichtbaar; geen horizontale scrollbalk, ook niet op 360px.
+- Responsive: pas op smalle schermen voor secties alleen --space-section aan; de bestaande navigatiecompacting op 30em blijft behouden; de navigatie-CTA blijft op mobiel altijd zichtbaar; geen horizontale scrollbalk, ook niet op 360px.
 - Standaard sectieprofiel (one-pager): hero, services, about, faq, contact. Reviews is optioneel en valt als eerste weg bij een limiet van vijf secties; secties worden expliciet meergegeven, niet afgeleid.
 - AI-tools bedenken géén bedrijfsinhoud: ontbrekende bedrijfsgegevens, talen, dienstnamen, FAQ-antwoorden of formuliervelden blijven [placeholders] tot de opdrachtgever ze aanlevert.
 - Astro is bewust geen onderdeel van de v1-basis, maar een logische latere stap voor echte component-hergebruik.
@@ -87,7 +87,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 ## Pages CMS bij meerdere pagina's
 
-- Per bewerkbare pagina een eigen entry in .pages.yml. De klant bewerkt tekst en beelden; head, header en footer blijven bij de beheerder.
+- Per bewerkbare pagina een eigen entry in .pages.yml, met tekst en beelden als structured fields. Zonder fields opent Pages CMS de volledige HTML in de raw-file editor (incl. head, header en footer); activeer een entry dus pas nadat de fields zijn gemodelleerd. De klant bewerkt alleen die fields.
 
 ## Aanvullende regels
 
@@ -115,7 +115,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 ## CrocoBuilder-omzetting (waar van toepassing)
 
-1. Importeer :root-tokens en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP).
+1. Importeer het volledige css/style.css (:root-tokens én álle component-classes) in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP).
 2. Laat Novamira eerst assets naar de WordPress Media Library uploaden en de benodigde pagina's aanmaken; JetEngine CPT's alléén als items afzonderlijk beheerd, hergebruikt of gearchiveerd moeten worden (NOVAMIRA.md regel 7).
 3. Maak in de CrocoBuilder Theme Builder eerst het paginatemplate of conditieknooppunt aan met de juiste weergaveconditie, bouw daarna header en footer en wijs ze aan dat template toe, en zet ten slotte per pagina de HTML-secties om naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
 4. De gedetailleerde vertaalregels staan in NOVAMIRA.md; volg die bij elke omzetting.

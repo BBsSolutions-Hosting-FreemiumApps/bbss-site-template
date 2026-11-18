@@ -4,7 +4,7 @@
 
 ## Pagina's
 
-- / : startpagina met hero, diensten, over, veelgestelde vragen en contact.
+- / : startpagina met hero, diensten, reviews, over, veelgestelde vragen en contact.
 
 ## Contact
 

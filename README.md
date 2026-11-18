@@ -10,7 +10,7 @@ Nieuwe site of klant: klik **Use this template** bovenaan en noem de repo naar d
 2. Bestaande site? Inventariseer vóór de domeinkoppeling de oude URLs en zet 301-redirects in _redirects (Cloudflare Pages) of .htaccess (eigen server).
 3. Koppel de repo aan Cloudflare Pages via de GitHub Git-integratie: main is productie, elke branch of PR krijgt een eigen preview-URL. Het meegeleverde _headers-bestand voorkomt dat de *.pages.dev-host naast het klantdomein geïndexeerd wordt.
 4. Domein koppelen in de Cloudflare DNS.
-5. Optioneel Pages CMS: .pages.yml.example hernoemen naar .pages.yml, de GitHub App installeren en de klant per e-mail uitnodigen als collaborator.
+5. Optioneel Pages CMS: activeer klantbewerking pas nadat .pages.yml structured fields voor tekst en beelden bevat; een kale HTML-entry opent anders ook head, header en footer voor de klant.
 
 Vlak voor livegang: doorloop de go-live-checklist in **AGENTS.md** (geen placeholders meer, JSON-LD gevalideerd, sitemap/robots.txt/llm.txt bijgewerkt, redirects getest, .pages.yml bewust aan of uit).
 
