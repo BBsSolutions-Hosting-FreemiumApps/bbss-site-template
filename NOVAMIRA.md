@@ -23,7 +23,7 @@ Reken alle calc()- en clamp()-waarden uit het aangeleverde css/style.css. Standa
 |---|---|
 | calc(--spacing-unit × 0.5) | 4px (nav-CTA blok-padding) |
 | calc(--spacing-unit × 1) | 8px |
-| calc(--spacing-unit × 1.5) | 12px (notice, skip-link-periode-<tbody>, header-inner, btn, faq__answer, review__author) |
+| calc(--spacing-unit × 1.5) | 12px (notice, skip-link, site-header__inner, btn, faq__answer, review__author) |
 | calc(--spacing-unit × 2) | 16px (container padding-inline, gaps) |
 | calc(--spacing-unit × 3) | 24px |
 | --space-section: 5rem | 80px desktop, 48px onder 640px (token-override in @media 40em) |
