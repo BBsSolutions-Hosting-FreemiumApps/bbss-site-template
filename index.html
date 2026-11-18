@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BBs Site Template — Volledige documentatie</title>
   <meta name="description" content="Documentatie van het BBs Site Template: semantische HTML5, één centraal CSS-bestand en maximale omzetsnelheid naar WordPress/CrocoBuilder.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "BBs Site Template — Volledige documentatie",
+    "description": "Documentatie van het starter-template voor BBs HTML-sites."
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,42 +30,42 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <section class="hero">
+    <section class="hero" data-section="hero">
       <div class="container">
         <h1 class="hero__title">BBs Site Template</h1>
-        <p class="hero__subtitle">Volledige documentatie van het starter-template voor BBs HTML-sites: semantische HTML5, één centraal CSS-bestand met :root-variabelen en BEM-classes, en maximale omzetsnelheid richting WordPress/CrocoBuilder.</p>
+        <p class="hero__subtitle">Volledige documentatie van het starter-template voor BBs HTML-sites: semantische HTML5, één centraal CSS-bestand met design tokens en BEM-classes, en maximale omzetsnelheid richting WordPress/CrocoBuilder.</p>
         <a class="btn btn--primary" href="demo.html">Open de demo-one-pager</a>
       </div>
     </section>
 
-    <section class="section" id="pijlers">
+    <section class="section" id="pijlers" data-section="pillars">
       <div class="container">
         <h2 class="section__title">De drie pijlers</h2>
         <div class="cards">
           <article class="card">
             <h3 class="card__title">1. Semantische HTML5</h3>
-            <p class="card__text">section, header, nav, article en footer met precies één container-div (Flex of Grid) per onderdeel. Komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen, en met Spectra- en Divi 5-containers.</p>
+            <p class="card__text">section, header, nav, article en footer met precies één container-div (Flex of Grid) per onderdeel. Komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen, en met Spectra- en Divi 5-containers. Elke sectie draagt een data-section-label voor presets en omzettingen.</p>
           </article>
           <article class="card">
             <h3 class="card__title">2. Eén centraal CSS-bestand</h3>
-            <p class="card__text">Alle kleuren, fonts, border-radius en spacing staan bovenaan in :root; elk onderdeel heeft een herbruikbare BEM-class. In CrocoBuilder importeer je het bestand direct in de Global Style Tools, waarna alles visueel bewerkbaar is.</p>
+            <p class="card__text">Alle vormgeving staat als design tokens in :root bovenaan css/style.css (kleuren, container-max, space-section, radius). Nieuwe klant = alleen het token-blok aanpassen. In CrocoBuilder importeer je het bestand direct in de Global Style Tools, waarna alles visueel bewerkbaar is.</p>
           </article>
           <article class="card">
             <h3 class="card__title">3. Geen utility-soep</h3>
-            <p class="card__text">Geen Tailwind-lijsten per element en geen inline styles. Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels.</p>
+            <p class="card__text">Geen Tailwind-lijsten per element en geen inline styles. Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels. Elke klikbare actie krijgt expliciete knop-classes (btn btn--primary).</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="structuur">
+    <section class="section section--alt" id="structuur" data-section="structure">
       <div class="container">
         <h2 class="section__title">Structuur van de repo</h2>
         <ul>
-          <li><strong>index.html</strong> — semantische one-pager (hero, diensten, over, FAQ als details/summary, contact) met placeholders tussen blokhaken.</li>
-          <li><strong>css/style.css</strong> — één centraal stijlblad: :root-variabelen bovenaan, BEM-classes (blok__element--modifier).</li>
+          <li><strong>index.html</strong> — semantische one-pager (hero, diensten, reviews, over, FAQ als details/summary, contact) met placeholders tussen blokhaken, een skip-link en JSON-LD voor LocalBusiness en FAQPage.</li>
+          <li><strong>css/style.css</strong> — één centraal stijlblad: design tokens bovenaan in :root, BEM-classes (blok__element--modifier), responsive tot 360px.</li>
           <li><strong>AGENTS.md</strong> — de code-standaard als bron van waarheid voor alle AI-tools; .github/copilot-instructions.md en .cursor/rules/ verwijzen hiernaartoe.</li>
           <li><strong>.devcontainer/devcontainer.json</strong> — Codespaces opent meteen met een preview-poort (python3 -m http.server 8000).</li>
           <li><strong>.pages.yml.example</strong> — Pages CMS-config voor klantbewerkingen; hernoemen naar .pages.yml en de GitHub App installeren.</li>
@@ -67,7 +75,7 @@
       </div>
     </section>
 
-    <section class="section" id="nieuwe-site">
+    <section class="section" id="nieuwe-site" data-section="workflow">
       <div class="container">
         <h2 class="section__title">Nieuwe site starten, stap voor stap</h2>
         <ol>
@@ -80,24 +88,24 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="crocobuilder">
+    <section class="section section--alt" id="crocobuilder" data-section="conversion">
       <div class="container">
         <h2 class="section__title">Omzetting naar WordPress/CrocoBuilder</h2>
         <ol>
-          <li><strong>Design system eerst:</strong> importeer de :root-variabelen en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON of MCP).</li>
+          <li><strong>Design system eerst:</strong> importeer de :root-tokens en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON of MCP).</li>
           <li><strong>Assets en basisstructuur via Novamira:</strong> afbeeldingen naar de WordPress Media Library, daarna pagina's en eventuele JetEngine CPT's aanmaken.</li>
-          <li><strong>Header, footer en secties via MCP:</strong> header en footer eerst als globale templates via de Theme Builder, daarna per pagina de HTML-secties omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.</li>
+          <li><strong>Header, footer en secties via MCP:</strong> header en footer eerst als globale templates via de Theme Builder, daarna per pagina de HTML-secties (gevonden via de data-section-labels) omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.</li>
         </ol>
       </div>
     </section>
 
-    <section class="section" id="ai-afspraken">
+    <section class="section" id="ai-afspraken" data-section="ai">
       <div class="container">
         <h2 class="section__title">AI-werkafspraken</h2>
         <div class="faq">
           <details class="faq__item">
             <summary>Welke regels gelden voor AI-tools in deze repo's?</summary>
-            <p class="faq__answer">AGENTS.md is de enige bron van waarheid; Copilot, Cursor, Mistral Code CLI, Cline en Vibe lezen die. Wijzig regels dus alleen daar.</p>
+            <p class="faq__answer">AGENTS.md is de enige bron van waarheid; Copilot, Cursor, Mistral Code CLI, Cline, Novamira en Vibe lezen die. Wijzig regels dus alleen daar.</p>
           </details>
           <details class="faq__item">
             <summary>Hoe werken tools samen?</summary>
@@ -111,7 +119,7 @@
       </div>
     </section>
 
-    <section class="section section--accent" id="start">
+    <section class="section section--accent" id="start" data-section="cta">
       <div class="container">
         <h2 class="section__title">Beginnen</h2>
         <p>Bekijk de demo-one-pager of ga direct naar de template-repo op GitHub en klik op Use this template.</p>
