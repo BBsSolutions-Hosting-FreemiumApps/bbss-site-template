@@ -1,25 +1,20 @@
 # BBs Site Template
 
-Starter-template voor alle BBs HTML-sites, gebouwd volgens de eigen code-standaard met maximale omzetsnelheid richting WordPress/CrocoBuilder. Nieuw project of nieuwe klant: klik **Use this template** bovenaan en noem de repo naar de site.
+Starter-template voor alle BBs HTML-sites: semantische HTML5, één centraal CSS-bestand met :root-variabelen en BEM-classes, en maximale omzetsnelheid richting WordPress/CrocoBuilder.
 
-## Structuur
+Nieuwe site of klant: klik **Use this template** bovenaan en noem de repo naar de site.
 
-- index.html — semantische one-pager (hero, diensten, over, FAQ, contact); placeholders tussen [blokhaken] vervangen
-- css/style.css — één centraal stijlblad; alle kleuren, typografie en spacing in :root, component-classes volgens BEM
-- AGENTS.md — de code-standaard als bron van waarheid voor alle AI-tools (Copilot, Cursor, Mistral Code CLI, Cline, Vibe)
-- .github/copilot-instructions.md en .cursor/rules/ — verwijzen naar AGENTS.md
-- .devcontainer/ — Codespaces werkt meteen; preview via python3 -m http.server 8000
-- .pages.yml.example — voorbeeldconfig voor Pages CMS; hernoemen naar .pages.yml en de GitHub App installeren om de site klantbewerkbaar te maken
-- llm.txt, robots.txt, 404.html
+## Snelstart
 
-## Workflow per nieuwe site
-
-1. Use this template, repo genoemd naar de klant of site.
-2. Cloudflare Pages koppelen via de GitHub Git-integratie: main is productie, elke branch of PR krijgt een eigen preview-URL.
+1. Use this template -> repo naar de klant of site vernoemen.
+2. Koppel de repo aan Cloudflare Pages via de GitHub Git-integratie: main = productie, elke branch of PR krijgt een eigen preview-URL.
 3. Domein koppelen in de Cloudflare DNS.
-4. Optioneel: .pages.yml activeren, Pages CMS GitHub App installeren en de klant per e-mail uitnodigen.
-5. Later richting WordPress? Volg de CrocoBuilder-workflow in AGENTS.md: eerst Global Style Tools, dan Novamira voor assets en basisstructuur, daarna MCP voor header, footer en secties.
+4. Optioneel: .pages.yml.example hernoemen naar .pages.yml, de Pages CMS GitHub App installeren en de klant per e-mail uitnodigen als collaborator.
 
-## AI-werkafspraken
+Voor een snelle preview van dit template zelf kan ook GitHub Pages (workflow: Static HTML). Let op: een private repo publiceert dan een openbare site; echte klantsites altijd via Cloudflare Pages uitrollen.
 
-Alle tools lezen AGENTS.md. Nooit twee tools tegelijk op dezelfde repo. Eerst een audit, daarna een fix, push pas na akkoord.
+## Meer weten
+
+- Volledige documentatie en werkwijze: branch **readme** (Use this template kopieert alleen main, dus deze splitsing vervuilt nieuwe sites niet)
+- Code-standaard en AI-werkafspraken: **AGENTS.md** in de repo-root
+- Codespaces werkt meteen: devcontainer staat klaar, preview met python3 -m http.server 8000
