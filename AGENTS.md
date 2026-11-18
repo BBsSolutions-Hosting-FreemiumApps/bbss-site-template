@@ -50,7 +50,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 ## Navigatie bij veel items
 
-- Vanaf ongeveer 5 items krijgt mobiel een vast menupatroon dat ook zonder JS werkt; de CTA blijft erbuiten en altijd zichtbaar.
+- Vanaf 5 items in de navigatie (inclusief CTA) krijgt mobiel een vast menupatroon dat ook zonder JS werkt; de CTA blijft erbuiten en altijd zichtbaar. Daaronder volstaat compactere links (het demo-menu met 4 items valt dus nog onder de drempel).
 - Submenu's maximaal één niveau diep.
 
 ## Meertaligheid
@@ -82,7 +82,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 ## Fonts en iconen
 
-- Fonts zelf hosten als woff2 in /assets/fonts/ met font-display: swap, maximaal twee families, gekoppeld via --font-family. Geen Google Fonts of andere CDN-afhankelijkheid.
+- Standaard de system-ui-stack uit --font-family. Wil de klant een eigen font, dan zelf hosten als woff2 in /assets/fonts/ met font-display: swap, maximaal twee families, gekoppeld via --font-family. Geen Google Fonts of andere CDN-afhankelijkheid.
 - Iconen als inline SVG met aria-hidden="true"; nooit icon-fonts.
 
 ## Pages CMS bij meerdere pagina's
@@ -96,7 +96,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 - Geen CDN-afhankelijkheden.
 - Toegankelijkheid: skip-link direct na body (href naar id="main" op main), tekstcontrast ruim boven 3:1, randen: decoratief = --color-border, betekenisdragend = --color-border-strong, prefers-reduced-motion respecteren, zichtbare focusstijlen.
 - SEO: JSON-LD-blokken (LocalBusiness en FAQPage) uit dezelfde placeholders vullen als de FAQ-sectie.
-- Eén placeholder-notatie: alles tussen [ ]. Vóór go-live levert zoeken op [ en op "voorbeeld" niets meer op.
+- Eén placeholder-notatie: alles tussen [ ]. Vaste lijst die [placeholder] blijft tot de opdrachtgever het aanlevert: bedrijfsgegevens, tweede taal en taalwissel-teksten, dienstnamen en FAQ-inhoud, formuliervelden, eigen fonts, FAQ-openstand bij start. Vóór go-live levert zoeken op [ en op "voorbeeld" niets meer op.
 
 ## Go-live-checklist
 
