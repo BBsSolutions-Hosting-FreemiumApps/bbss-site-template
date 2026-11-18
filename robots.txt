@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-# Sitemap: https://voorbeeld.nl/sitemap.xml
+# Per klant activeren met het productiedomein:
+# Sitemap: https://sitedomein.nl/sitemap.xml
