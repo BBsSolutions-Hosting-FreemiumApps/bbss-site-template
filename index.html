@@ -5,9 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[Bedrijfsnaam] — [kernactiviteit in enkele woorden]</title>
   <meta name="description" content="[Korte omschrijving van het bedrijf en het aanbod, maximaal circa 155 tekens.]">
+  <link rel="canonical" href="[https://domein.nl/]">
   <meta property="og:title" content="[Bedrijfsnaam]">
   <meta property="og:description" content="[Korte omschrijving.]">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="[https://domein.nl/]">
+  <meta property="og:image" content="[https://domein.nl/assets/og.jpg]">
+  <meta property="og:locale" content="nl_NL">
+  <meta name="twitter:card" content="summary">
+  <!-- Voeg per klant tevens apple-touch-icon.png (180px) toe in de root. -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -15,9 +22,9 @@
     "@type": "LocalBusiness",
     "name": "[Bedrijfsnaam]",
     "description": "[Korte omschrijving, identiek aan de meta description.]",
-    "email": "voorbeeld@voorbeeld.nl",
+    "email": "[e-mailadres]",
     "telephone": "[+31 6 12 34 56 78]",
-    "url": "https://voorbeeld.nl/",
+    "url": "[https://domein.nl/]",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "[Straat en huisnummer]",
@@ -56,6 +63,7 @@
   <a class="skip-link" href="#main">Direct naar inhoud</a>
 
   <header class="site-header">
+    <!-- header:start -->
     <div class="container site-header__inner">
       <a class="site-header__brand" href="#main">[Bedrijfsnaam]</a>
       <nav class="site-nav" aria-label="Hoofdnavigatie">
@@ -65,6 +73,7 @@
         <a class="site-nav__link site-nav__link--cta btn btn--primary" href="#contact">Contact</a>
       </nav>
     </div>
+    <!-- header:end -->
   </header>
 
   <main id="main">
@@ -154,17 +163,19 @@
       <div class="container">
         <h2 class="section__title">Contact</h2>
         <p>[Telefoonnummer, e-mailadres of werkgebied. Werkt zonder JavaScript.]</p>
-        <a class="btn btn--primary" href="mailto:voorbeeld@voorbeeld.nl">Stuur een e-mail</a>
+        <a class="btn btn--primary" href="mailto:[e-mailadres]">Stuur een e-mail</a>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
+    <!-- footer:start -->
     <div class="container site-footer__inner">
-      <p class="site-footer__text">2026 [Bedrijfsnaam]</p>
-      <p class="site-footer__text">[Optioneel: KvK-nummer, vestigingsplaats of kleine disclaimertekst.]</p>
+      <p class="site-footer__text">[jaar] [Bedrijfsnaam] · [vestigingsadres] · [e-mailadres]</p>
+      <p class="site-footer__text">KvK [kvk-nummer] · btw [btw-id] · <a href="/privacy/">Privacy</a></p>
     </div>
+    <!-- footer:end -->
   </footer>
 
 </body>

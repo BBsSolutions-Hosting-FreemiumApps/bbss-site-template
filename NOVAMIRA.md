@@ -9,6 +9,7 @@ Importeer css/style.css in de CrocoBuilder Global Style Tools en vertaal het :ro
 - --color-bg: pagina-achtergrond; --color-bg-alt: afwisselende secties; --color-surface: kaarten en panelen.
 - --color-on-primary en --color-on-accent zijn tekstkleuren-op-kleur: de accentkleur is licht en vraagt dus donkere tekst. Zet nooit automatisch witte tekst op accentkleuren; gebruik altijd de on-tokens.
 - --color-border is decoratief (kaarten en panelen hebben ook schaduw); betekenisdragende randen gebruiken --color-border-strong (minimaal 3:1 op wit).
+- Fonts: laad zelf-gehoste woff2-bestanden uit /assets/fonts/ via de builder-optie voor eigen fonts, nooit via Google Fonts.
 
 ## 2. Berekende CSS-waarden naar builder-instellingen
 
@@ -28,15 +29,28 @@ Zo blijft de layout voor de klant klikbaar bewerkbaar in plaats van verstopt in 
 
 ## 4. Sectie-ankers en -labels
 
-Elke sectie draagt een anker-id (ook de hero: id="hero") én een data-section-attribuut met het sectielabel: data-section="hero|services|reviews|about|faq|contact". Gebruik het label als naam van het bijbehorende CrocoBuilder-blok (en eventueel als sectie-preset), zodat de omzetting voorspelbaar en herhaalbaar is.
+Elke sectie draagt een anker-id (ook de hero: id="hero") en een data-section-attribuut. Gebruik het label als naam van het bijbehorende CrocoBuilder-blok. Vertaaltabel:
 
-## 5. Knoppen, navigatie en FAQ
+- One-pager: hero, services, reviews, about, faq, contact.
+- Uitgebreide pagina's: page-header (page-hero-blok), text (tekstblok), team (teamgrid), pricing (prijsblok), gallery (galerij-grid), cta (CTA-banner), posts (berichtenloop), form (zie paragraaf 5), map (kaart-embed).
+- Nieuwe labels: eerst vastleggen in AGENTS.md, dan hier toevoegen.
+
+## 5. Knoppen, navigatie, formulieren en FAQ
 
 - Elementen met classes btn en btn--primary zijn knop-elementen (Button), geen tekstlinks; de tekstkleur komt uit --color-on-primary.
-- De primaire navigatie-CTA draagt eveneens de knop-classes (btn btn--primary) met compacte padding in de navigatie; vertaal dat naar een builder-menu waarin de CTA ook op mobiel zichtbaar blijft als knop.
+- De primaire navigatie-CTA draagt dezelfde knop-classes met compacte padding; vertaal dat naar een builder-menu waarin de CTA ook op mobiel zichtbaar blijft als knop. Submenu's maximaal één niveau diep; bij een groter menu het vaste mobiele patroon (zonder JS) overnemen in het builder-menu.
+- Formulieren worden een JetFormBuilder-formulier: neem de velden één voor één over (label, naam, verplicht, type e-mail, autocomplete); de honeypot valt weg want JetFormBuilder heeft eigen spaminstellingen; de bedankpagina krijgt noindex.
 - FAQ-secties (details/summary) worden een native accordion-blok; reviews (figure/blockquote) worden een quote- of testimonial-blok.
 
-## 6. Volgorde van de omzetting
+## 6. Breadcrumbs
+
+Vanaf het tweede paginaniveau: nav.breadcrumbs (ol, laatste item actief) wordt een native breadcrumb-blok; de BreadcrumbList-JSON-LD neem je mee in de schema-instellingen.
+
+## 7. Meertaligheid (indien van toepassing)
+
+Taalmappen worden een meertalige plugin-setup (WPML of Polylang); vertaal de vaste UI-teksten en og:locale mee.
+
+## 8. Volgorde van de omzetting
 
 1. css/style.css importeren in de Global Style Tools (tokens landen dus eerst).
 2. Assets uploaden naar de WordPress Media Library; pagina's en eventuele JetEngine CPT's aanmaken.
