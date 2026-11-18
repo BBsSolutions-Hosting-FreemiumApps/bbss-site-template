@@ -4,7 +4,7 @@
    Alle vormgeving loopt via de design tokens in :root;
    voor een nieuwe klant pas je alléén het token-blok aan.
    Importeer dit bestand in CrocoBuilder Global Style Tools bij
-   omzetting naar WordPress (zie AGENTS.md).
+   omzetting naar WordPress (zie AGENTS.md en NOVAMIRA.md).
    Classes volgen BEM: blok__element--modifier.
    ========================================================== */
 
@@ -12,7 +12,9 @@
   /* Design tokens: kleuren (nieuwe klant: alleen dit blok) */
   --color-primary: #1f5f8b;
   --color-primary-dark: #174a6d;
+  --color-on-primary: #ffffff;   /* tekstkleur op primair: knoppen, accentsecties */
   --color-accent: #f2a541;
+  --color-on-accent: #1d2733;     /* tekstkleur op accent: donker, want accent is licht */
   --color-bg: #ffffff;         /* pagina-achtergrond */
   --color-bg-alt: #f5f7f9;     /* afwisselende secties */
   --color-surface: #ffffff;    /* kaarten, panelen, reviews */
@@ -31,7 +33,7 @@
   --radius: 12px;
   --radius-small: 8px;
   --container-max: 72rem;      /* maximale breedte .container */
-  --space-section: 5rem;       /* verticale sectie-ruimte */
+  --space-section: 5rem;       /* verticale sectie-ruimte; op smal scherm 3rem */
   --spacing-unit: 8px;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
@@ -126,13 +128,11 @@ a { color: var(--color-primary); }
   font-weight: 600;
 }
 
-/* Mobiel: navigatie-CTA verbergen en links compacter op smalle schermen */
-@media (max-width: 35em) {
-  .site-nav__link--cta { display: none; }
-}
-
+/* Mobiel: links compacter, de CTA blijft altijd zichtbaar.
+   Eventueel wikkelt de navigatie naar een tweede regel; horizontale scroll is nooit de bedoeling. */
 @media (max-width: 30em) {
   .site-nav { gap: var(--spacing-unit); }
+
   .site-nav__link { font-size: 0.9em; }
 }
 
@@ -162,7 +162,7 @@ a { color: var(--color-primary); }
 
 .section--accent {
   background-color: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
 }
 
 .section__title {
@@ -233,7 +233,8 @@ a { color: var(--color-primary); }
 /* ---------- Knoppen ----------
    Elke klikbare actie krijgt expliciete knop-classes
    (btn btn--primary), zodat builders een knop-element zien
-   in plaats van een tekstlink. ---------- */
+   in plaats van een tekstlink. Tekstkleur altijd via
+   --color-on-primary (accentkleur is licht: dan donker). ---------- */
 .btn {
   display: inline-block;
   padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
@@ -242,7 +243,10 @@ a { color: var(--color-primary); }
   text-decoration: none;
 }
 
-.btn--primary { background-color: var(--color-primary); color: #ffffff; }
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
 
 .btn--primary:hover,
 .btn--primary:focus { background-color: var(--color-primary-dark); }
@@ -267,9 +271,10 @@ a { color: var(--color-primary); }
   font-size: 0.9em;
 }
 
-/* ---------- Responsive sectie-ruimte ---------- */
+/* ---------- Responsive sectie-ruimte ----------
+   Smal scherm: alleen de token overschrijven.
+   Elke sectie en de hero (calc op basis van de token)
+   schalen daardoor in één keer mee, zonder extra selectors. ---------- */
 @media (max-width: 40em) {
-  .section { padding-block: calc(var(--space-section) * 0.6); }
-
-  .hero { padding-block: calc(var(--space-section) * 0.9); }
+  :root { --space-section: 3rem; }
 }
