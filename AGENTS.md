@@ -37,7 +37,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 - Per taal een map (/en/, /ro/) met eigen lang-attribuut; hreflang-links inclusief x-default op elke pagina.
 - Taalwissel als gewone links met de taalnaam in die taal zelf, geen vlaggen.
-- Vaste UI-teksten ("Direct naar inhoud", aria-labels, 404-tekst) en og:locale gaan mee in de vertaling. Conversie richting WPML/Polylang staat in NOVAMORA.md. [NOVAMIRA.md]
+- Vaste UI-teksten ("Direct naar inhoud", aria-labels, 404-tekst) en og:locale gaan mee in de vertaling; de conversierichting WPML/Polylang staat in NOVAMIRA.md.
 - Andertalige woorden binnen een pagina krijgen lang op het element.
 
 ## Head-checklist per pagina
