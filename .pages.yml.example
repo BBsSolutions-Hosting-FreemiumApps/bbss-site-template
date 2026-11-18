@@ -1,0 +1,16 @@
+# ============================================================
+# Pages CMS-config voor klantbewerkingen (pagescms.org).
+# Activeren: hernoem dit bestand naar .pages.yml, installeer daarna
+# de Pages CMS GitHub App op deze repo en nodig de klant per
+# e-mail uit als collaborator. Opbouw en config blijven bij Ben.
+# Controleer voor activering het actuele schema op
+# https://pagescms.org/docs/configuration/
+# ============================================================
+media:
+  input: assets
+  output: assets
+content:
+  - name: home
+    label: Startpagina
+    type: file
+    path: index.html

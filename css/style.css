@@ -1,0 +1,213 @@
+/* ==========================================================
+   [Bedrijfsnaam] — centraal stijlblad
+   EEN CSS-bestand voor de hele site.
+   Alle kleuren, typografie, radius en spacing staan in :root.
+   Importeer dit bestand in CrocoBuilder Global Style Tools bij
+   omzetting naar WordPress (zie AGENTS.md).
+   Classes volgen BEM: blok__element--modifier.
+   ========================================================== */
+
+:root {
+  /* Kleuren */
+  --color-primary: #1f5f8b;
+  --color-primary-dark: #174a6d;
+  --color-accent: #f2a541;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f5f7f9;
+  --color-text: #1d2733;
+  --color-text-muted: #5b6875;
+  --color-border: #d8dee4;
+
+  /* Typografie */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-h1: clamp(2rem, 5vw, 3rem);
+  --font-size-h2: clamp(1.5rem, 3.5vw, 2rem);
+  --line-height: 1.6;
+
+  /* Vorm en ruimte */
+  --radius: 12px;
+  --radius-small: 8px;
+  --spacing-unit: 8px;
+  --container-width: 72rem;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Basis ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--color-primary); }
+
+.container {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing-unit) * 2);
+}
+
+/* ---------- Header en navigatie ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+  padding-block: calc(var(--spacing-unit) * 1.5);
+}
+
+.site-header__brand {
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.site-nav__link {
+  text-decoration: none;
+  color: var(--color-text-muted);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus { color: var(--color-primary); }
+
+.site-nav__link--cta {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Mobiel: navigatie-CTA verbergen zodat de kop klein blijft */
+@media (max-width: 35em) {
+  .site-nav__link--cta { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: calc(var(--spacing-unit) * 12);
+  background-color: var(--color-bg-alt);
+}
+
+.hero__title {
+  margin: 0 0 calc(var(--spacing-unit) * 2);
+  font-size: var(--font-size-h1);
+  line-height: 1.2;
+}
+
+.hero__subtitle {
+  margin: 0 0 calc(var(--spacing-unit) * 3);
+  max-width: 45rem;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+/* ---------- Secties ---------- */
+.section { padding-block: calc(var(--spacing-unit) * 10); }
+
+.section--alt { background-color: var(--color-bg-alt); }
+
+.section--accent {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.section__title {
+  margin: 0 0 calc(var(--spacing-unit) * 3);
+  font-size: var(--font-size-h2);
+  line-height: 1.25;
+}
+
+/* ---------- Dienstkaarten ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.card {
+  padding: calc(var(--spacing-unit) * 3);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card__title { margin: 0 0 calc(var(--spacing-unit) * 1); }
+
+.card__text { margin: 0; color: var(--color-text-muted); }
+
+/* ---------- FAQ (native details, geen JS nodig) ---------- */
+.faq { display: grid; gap: calc(var(--spacing-unit) * 1); }
+
+.faq__item {
+  padding: calc(var(--spacing-unit) * 2);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+.faq__item summary { cursor: pointer; font-weight: 600; }
+
+.faq__answer { margin: calc(var(--spacing-unit) * 1.5) 0 0; color: var(--color-text-muted); }
+
+/* ---------- Knoppen ---------- */
+.btn {
+  display: inline-block;
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn--primary { background-color: var(--color-primary); color: #ffffff; }
+
+.btn--primary:hover,
+.btn--primary:focus { background-color: var(--color-primary-dark); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: calc(var(--spacing-unit) * 3);
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-unit);
+}
+
+.site-footer__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9em;
+}
