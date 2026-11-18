@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[Bedrijfsnaam] — [kernactiviteit in enkele woorden]</title>
   <meta name="description" content="[Korte omschrijving van het bedrijf en het aanbod, maximaal circa 155 tekens.]">
-  <link rel="canonical" href="[https://voorbeeld.nl/]">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Head-checklist per pagina: absolute canonical, og:url, og:image (1200x630 in /assets/), og:locale, twitter:card, favicon.ico + apple-touch-icon per klant -->
+  <link rel="canonical" href="[https://sitedomein.nl/]">
   <meta property="og:title" content="[Bedrijfsnaam]">
   <meta property="og:description" content="[Korte omschrijving.]">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="[https://voorbeeld.nl/]">
-  <meta property="og:image" content="[https://voorbeeld.nl/assets/og-image.png]">
+  <meta property="og:url" content="[https://sitedomein.nl/]">
+  <meta property="og:image" content="[https://sitedomein.nl/assets/og-image.jpg]">
   <meta property="og:locale" content="nl_NL">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "[Bedrijfsnaam]",
     "description": "[Korte omschrijving, identiek aan de meta description.]",
-    "email": "[voorbeeld@voorbeeld-mail.nl]",
-    "telephone": "[+31612345678]",
-    "url": "[https://voorbeeld.nl/]",
+    "email": "[e-mailadres]",
+    "telephone": "[telefoonnummer]",
+    "url": "[https://sitedomein.nl/]",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "[Straat en huisnummer]",
@@ -65,7 +65,7 @@
   <!-- header:start -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__brand" href="/">[Bedrijfsnaam]</a>
+      <a class="site-header__brand" href="#main">[Bedrijfsnaam]</a>
       <nav class="site-nav" aria-label="Hoofdnavigatie">
         <a class="site-nav__link" href="#diensten">Diensten</a>
         <a class="site-nav__link" href="#over">Over</a>
@@ -162,8 +162,8 @@
     <section class="section section--accent" id="contact" data-section="contact">
       <div class="container">
         <h2 class="section__title">Contact</h2>
-        <p>[Telefoonnummer en werkgebied. Werkt zonder JavaScript.]</p>
-        <a class="btn btn--primary" href="mailto:[voorbeeld@voorbeeld-mail.nl]">Stuur een e-mail</a>
+        <p>[Telefoonnummer, e-mailadres of werkgebied. Werkt zonder JavaScript.]</p>
+        <a class="btn btn--primary" href="mailto:[e-mailadres]">Stuur een e-mail</a>
       </div>
     </section>
 
@@ -172,8 +172,8 @@
   <!-- footer:start -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__text">2026 [Bedrijfsnaam] — [vestigingsadres] — KvK [kvk-nummer] — btw [btw-id]</p>
-      <p class="site-footer__text"><a href="/privacy/">Privacyverklaring</a></p>
+      <p class="site-footer__text">[Jaar] [Bedrijfsnaam] · [vestigingsadres]</p>
+      <p class="site-footer__text">KvK [kvk-nummer] · [btw-id] · <a href="mailto:[e-mailadres]">[e-mailadres]</a> · <a href="[privacy-url]">Privacy</a></p>
     </div>
   </footer>
   <!-- footer:end -->

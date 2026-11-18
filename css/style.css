@@ -87,6 +87,14 @@ a { color: var(--color-primary); }
 
 .skip-link:focus { top: 1rem; }
 
+/* ---------- Mededelingsbalk (tekst altijd in de HTML) ---------- */
+.notice {
+  padding-block: calc(var(--spacing-unit) * 1.5);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.95em;
+}
+
 /* ---------- Header en navigatie ---------- */
 .site-header {
   position: sticky;
@@ -126,8 +134,7 @@ a { color: var(--color-primary); }
 
 .site-nav__link--cta { font-weight: 600; }
 
-/* Mobiel: links compacter, de CTA blijft altijd zichtbaar.
-   Eventueel wikkelt de navigatie naar een tweede regel; horizontale scroll is nooit de bedoeling. */
+/* Mobiel: links compacter, de CTA blijft altijd zichtbaar. */
 @media (max-width: 30em) {
   .site-nav { gap: var(--spacing-unit); }
 
@@ -151,6 +158,13 @@ a { color: var(--color-primary); }
   max-width: 45rem;
   color: var(--color-text-muted);
   font-size: 1.125rem;
+}
+
+/* ---------- Subpagina-kop (één h1 per pagina, ook zonder hero) ---------- */
+.page-header__title {
+  margin: 0;
+  font-size: var(--font-size-h1);
+  line-height: 1.2;
 }
 
 /* ---------- Secties ---------- */
@@ -232,9 +246,8 @@ a { color: var(--color-primary); }
 
 /* ---------- Knoppen ----------
    Elke klikbare actie krijgt expliciete knop-classes
-   (btn btn--primary), zodat builders een knop-element zien
-   in plaats van een tekstlink. Tekstkleur altijd via
-   --color-on-primary (accentkleur is licht: dan donker). ---------- */
+   (btn btn--primary). Tekstkleur altijd via --color-on-primary
+   (accentkleur is licht: dan donker). ---------- */
 .btn {
   display: inline-block;
   padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
@@ -251,8 +264,7 @@ a { color: var(--color-primary); }
 .btn--primary:hover,
 .btn--primary:focus { background-color: var(--color-primary-dark); }
 
-/* Navigatie-CTA: dezelfde knop-classes (btn btn--primary),
-   met compacte padding zodat de header klein blijft;
+/* Navigatie-CTA: knop-classes met compacte padding,
    hover/focus expliciet vastgezet op de knopkleuren. */
 .btn.site-nav__link--cta {
   padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 1.5);
@@ -286,9 +298,7 @@ a { color: var(--color-primary); }
 }
 
 /* ---------- Responsive sectie-ruimte ----------
-   Smal scherm: alleen de token overschrijven.
-   Elke sectie en de hero (calc op basis van de token)
-   schalen daardoor in één keer mee, zonder extra selectors. ---------- */
+   Smal scherm: alleen de token overschrijven. ---------- */
 @media (max-width: 40em) {
   :root { --space-section: 3rem; }
 }

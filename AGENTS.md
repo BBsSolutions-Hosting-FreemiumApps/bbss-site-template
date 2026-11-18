@@ -1,57 +1,109 @@
-# AGENTS.md — code-standaard voor deze repo (v3)
+# AGENTS.md — code-standaard voor deze repo
 
 Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken (Mistral Code CLI, GitHub Copilot, Cursor, Vibe CLI, Cline, Devin, Novamira). De instructiebestanden .github/copilot-instructions.md en .cursor/rules/ verwijzen hiernaartoe; wijzig regels dus alleen hier.
 
 ## HTML-code-basis (CrocoBuilder-ready)
 
 1. **Semantische HTML5 zonder onnodige wrappers.** Gebruik section, header, nav, article en footer, met per onderdeel precies één container-div (Flex of Grid) erin. Dit komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen (en met Spectra- en Divi 5-containers).
-2. **Eén centraal CSS-bestand met design tokens.** Alle styling zit in css/style.css. Kleuren, typografie, radius en spacing staan als tokens bovenaan in :root, inclusief de tekst-op-kleur-tokens (--color-on-primary, --color-on-accent) en de rand-tokens (--color-border decoratief, --color-border-strong minimaal 3:1 voor betekenisdragende randen). Voor een nieuwe klant pas je alléén het token-blok aan. BEM-classes.
-3. **Geen Tailwind-utility-soep en geen inline styles.**
+2. **Eén centraal CSS-bestand met design tokens.** Alle styling zit in css/style.css. Kleuren, typografie, radius en spacing staan als tokens bovenaan in :root, inclusief de tekst-op-kleur-tokens (--color-on-primary, --color-on-accent: accentkleur is licht en vraagt donkere tekst) en de twee rand-tokens (--color-border voor decoratieve randen, --color-border-strong, minimaal 3:1, voor betekenisdragende randen). Voor een nieuwe klant pas je alléén het token-blok aan.
+3. **Geen Tailwind-utility-soep en geen inline styles.** Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels.
 
-## Paginastructuur
+## Structuurconventies
 
-- Pagina's liggen in mappen: /pagina/index.html, namen in kebab-case.
-- Interne links zijn root-relatief en zonder .html-extensie: /css/style.css, /contact, /#contact. Een anker op een andere pagina heet /#contact, niet #contact.
-- De actieve navigatielink krijgt aria-current="page".
-- Header en footer staan identiek op elke pagina tussen commentaarmarkers (header:start/end en footer:start/end); bij elke header- of footerwijziging alle pagina's meenemen (structurele oplossing blijft Astro voor later).
-- Elke sectie krijgt een anker-id (ook de hero) en een data-section-attribuut uit de vaste lijst: hero, services, reviews, about, faq, contact, page-header, text, team, pricing, gallery, cta, posts, form, map. Nieuwe labels eerst hier vastleggen.
-- Heading-structuur: precies één h1 per pagina, in de hero of in een .page-header. Sectietitel h2, kaarttitel h3, geen niveaus overslaan. Het niveau volgt de structuur, de grootte komt uit de class.
-- Navigatie met 5 of meer items krijgt een vast menupatroon dat zonder JS werkt, met de CTA erbuiten zichtbaar; submenu's maximaal één niveau diep.
+- Elke sectie krijgt een anker-id, ook de hero (id="hero"), én een data-section-attribuut met het sectielabel. Vaste labels: hero, services, reviews, about, faq, contact, page-header, text, team, pricing, gallery, cta, posts, form, map. Nieuwe labels komen eerst hier.
+- Heading-regels: precies één h1 per pagina, in de hero (one-pager) of in .page-header (subpagina's). Niveaus volgen de structuur (sectietitel h2, kaarttitel h3), de grootte komt uit de class; niveaus nooit overslaan.
+- Elke klikbare actie krijgt expliciete knop-classes (btn btn--primary), ook de navigatie-CTA. Tekstkleur via de on-tokens.
+- Optioneel reviews-blok tussen diensten en over: klantquotes als figure/blockquote met figcaption.
+- Responsive: op smalle schermen alleen de --space-section-token overschrijven; de navigatie-CTA blijft op mobiel altijd zichtbaar; geen horizontale scrollbalk, ook niet op 360px.
+- Astro is bewust geen onderdeel van de v1-basis, maar een logische latere stap voor echte component-hergebruik.
 
-## Contentblokken
+## Multi-pagina (vanaf de tweede pagina)
 
-- **Formulieren:** eigen endpoint (Pages Function of n8n-webhook), POST, functioneert zonder JavaScript, stuurt door naar een bedankpagina met noindex. Elk veld heeft een label for, browser-validatie (required, type="email", autocomplete) en een verborgen honeypot in plaats van captcha. Bij de verzendknop een link naar de privacyverklaring; een akkoord-vinkje alleen als de gegevens voor meer dan beantwoorden gebruikt worden en nooit vooraf aangevinkt. BEM: .form__field, .form__label, .form__input, .form__error.
-- **Afbeeldingen:** altijd een img met width en height. Alt-tekst beschrijft wat het beeld doet; decoratieve beelden krijgen alt="". loading="lazy", behalve de hero (fetchpriority="high", class hero__media). WebP, maximaal circa 2000px breed, in /assets/img/ met beschrijvende bestandsnamen (die worden de titels in de Media Library). figure/figcaption alleen bij een echt inhoudelijk onderschrift.
-- **Externe embeds** (YouTube, Maps, Calendly, widgets): klik-om-te-laden. Eerst een statische afbeelding of link naar de bron, pas na een klik de iframe laden (met title en loading="lazy"). Eigen widgetscripts staan in /js/ met defer en de HTML bevat altijd een fallback-link zonder JS. Statistieken alleen cookieloos.
-- **Mededelingsbalk:** statisch boven de header (aside.notice), tekst altijd zichtbaar in de HTML; weghalen alleen als JS-extra.
+- Vaste structuur: /<pagina>/index.html met kebab-case namen.
+- Alle interne links en assets root-relatief (/css/style.css, /#contact); links zonder .html (Cloudflare Pages stuurt de .html-versie door, dus met extensie kost elke klik een extra redirect). Root-relatieve paden werken niet via file://, preview dus altijd via een http-server.
+- De actieve link krijgt aria-current="page".
+- Header en footer staan tussen vaste commentaar-markers (header:start/header:end, footer:start/footer:end) en zijn op elke pagina identiek (op aria-current na). Wijzig ze altijd op alle pagina's tegelijk; één AI-tool past anders maar één pagina aan.
+- Breadcrumbs vanaf het tweede niveau: nav met ol, laatste item aria-current="page", plus een BreadcrumbList in de JSON-LD uit dezelfde tekst.
 
-## Head en vindbaarheid (per pagina)
+## Afbeeldingen
 
-- Title-patroon: [Pagina] — [Bedrijfsnaam].
-- Absolute canonical, absolute og:url en og:image (1200x630, in /assets/), og:locale en twitter:card per pagina.
-- In de root staan favicon.svg, favicon.ico en apple-touch-icon (180px).
-- JSON-LD (LocalBusiness, FAQPage en事件ueel BreadcrumbList) uit dezelfde placeholders vullen.
-- Per klant een sitemap.xml met absolute URL's van alle indexeerbare pagina's (geen 404 of bedankpagina's); de Sitemap-regel in robots.txt aan; het meegeleverde _headers-bestand zet X-Robots-Tag: noindex op de *.pages.dev-host (dubbele content met het klantdomein voorkomen).
-- llm.txt bijwerken bij elke nieuwe pagina.
-- **Relaunch:** vóór het koppelen van het domein de oude URLs inventariseren (oude sitemap of crawl) en elk een 301 geven in _redirects (Cloudflare Pages); .htaccess alleen bij hosting op de eigen server.
+- Inhoudelijke beelden altijd als img met width en height; de alt-tekst beschrijft wat het beeld doet; decoratieve beelden krijgen alt="".
+- loading="lazy", behalve de hero-afbeelding (fetchpriority="high").
+- Formaat WebP, maximaal circa 2000px breed; bestanden in /assets/img/ met beschrijvende namen (die worden de titels in de Media Library).
+- figure met figcaption alleen bij een echt inhoudelijk onderschrift; de hero-afbeelding komt als <img class="hero__media">.
 
-## Wettelijk en per klant
+## Formulieren (regel; niet standaard in het template)
 
-- De footer bevat altijd bedrijfsnaam, vestigingsadres, e-mail, KvK-nummer en btw-id, plus een link naar /privacy/. De privacypagina is een vaste templatepagina met placeholders; definitieve teksten door een juridische check halen.
-- Meertalig (bij eerste meertalige klant uitwerken): taalmappen /en/, /ro/; per pagina het juiste lang-attribuut; hreflang-links inclusief x-default; taalwissel met taalnamen in de eigen taal, geen vlaggen.
+- Versturen zonder JS-afhankelijkheid: form method="post" action="[endpoint]" naar een eigen endpoint. Standaardkeuze: een n8n-webhook (eigen stack); alternatief een Cloudflare Pages Function. Na versturen een bedankpagina met noindex.
+- Elk veld heeft een label met for; browser-validatie (required, type="email", autocomplete); een verborgen honeypot-veld als spamfilter, geen captcha.
+- Bij de verzendknop staat een privacyzin met link naar de privacypagina; een akkoord-vinkje alleen als de gegevens voor meer dan beantwoording worden gebruikt, en nooit vooraf aangevinkt.
+- BEM: .form__field, .form__label, .form__input, .form__error.
 
-## Consistentie en go-live
+## Externe embeds, widgets en statistieken
 
-- Placeholder-notatie: alle invulinstanties tussen [ en ], inclusief e-mailadressen en URL's; het woord "voorbeeld" is verboden.
-- **Go-live-checklist:** geen [ meer in de bestanden; JSON-LD gevalideerd; sitemap, robots.txt en llm.txt bijgewerkt; redirects getest; .pages.yml bewust aan of uit; mobiele preview gecheckt op lanceerbreedte.
-- Breadcrumbs vanaf het tweede navigatieniveau: nav.breadcrumbs met ol, laatste item aria-current="page", plus BreadcrumbList in de JSON-LD.
-- Fonts zelf gehost als woff2 in /assets/fonts/ met font-display: swap, maximaal twee families gekoppeld aan --font-family; iconen als inline SVG met aria-hidden, nooit icon-fonts.
-- Pages CMS: per bewerkbare pagina een entry in .pages.yml; de klant mag tekst en beelden aanpassen, geen head, header of footer.
+- Embeds (YouTube, Maps, Calendly, Instagram): klik-om-te-laden. Eerst een statische afbeelding met een gewone link naar de bron; de iframe (met title en loading="lazy") laadt pas na een klik.
+- Eigen widgets alleen als extra laag: de HTML bevat altijd een fallback-link; scripts staan in /js/ met defer.
+- Statistieken uitsluitend cookieloos, dan is geen cookiebalk nodig. Is een toestemmingsbalk onvermijdelijk, dan een eigen lichte balk met een even zichtbare weigeren-knop.
+- Mededelingsbalk (bijv. vakantiesluiting): een statische aside met class notice en aria-label="Mededeling" boven de header. De tekst staat altijd in de HTML; wegklikken mag als JS-extra.
 
-## Responsive en toegankelijkheid
+## Navigatie bij veel items
 
-- Op smalle schermen alleen de --space-section-token overschrijven; de navigatie-CTA blijft op mobiel altijd zichtbaar; geen horizontale scrollbalk, ook niet op 360px.
-- Skip-link direct na body (href naar id="main" op main); tekstcontrast ruim boven 3:1; randen: decoratief = --color-border, betekenisdragend = --color-border-strong (minimaal 3:1); prefers-reduced-motion respecteren; zichtbare focusstijlen.
+- Vanaf ongeveer 5 items krijgt mobiel een vast menupatroon dat ook zonder JS werkt; de CTA blijft erbuiten en altijd zichtbaar.
+- Submenu's maximaal één niveau diep.
+
+## Meertaligheid
+
+- Per taal een eigen map (/en/, /ro/ ...) met een eigen lang-attribuut; op elke pagina hreflang-links inclusief x-default.
+- De taalwissel bestaat uit tekstlinks in de taal zelf, geen vlaggen.
+- Alle vaste UI-teksten (skip-link, aria-labels, 404-pagina, JSON-LD, og:locale) horen bij de vertaling.
+
+## Head-blok per pagina (checklist)
+
+- title-patroon: [Pagina] — [Bedrijfsnaam].
+- Absolute canonical; absolute og:url en og:image (1200x630 in /assets/); og:locale; twitter:card summary_large_image.
+- favicon.svg in de root; per klant aanvullen met favicon.ico en apple-touch-icon (180px).
+
+## Sitemap, robots en preview-URL's
+
+- Per klant een sitemap.xml met alle indexeerbare pagina's als absolute URL's (zonder 404- en bedankpagina's); activeer de Sitemap-regel in robots.txt.
+- _headers zet X-Robots-Tag: noindex op alle *.pages.dev-URL's, zodat alleen het productiedomein indexeerbaar is.
+- Sitemap, llm.txt en navigatie bijwerken bij elke nieuwe pagina.
+
+## Relaunch en oude URL's
+
+- Inventariseer vóór het koppelen van het domein de bestaande URL's van de oude site (oude sitemap of crawl) en leid elke oude URL om met een permanente 301 in _redirects (Cloudflare Pages) of .htaccess (eigen server). Deze stap hoort standaard in de snelstart, vóór de domeinkoppeling.
+
+## Wettelijke footer en privacy
+
+- De footer bevat altijd bedrijfsnaam, vestigingsadres, e-mail, KvK-nummer en btw-identificatienummer, plus een link naar de privacypagina.
+- De privacypagina is een vaste pagina met placeholders; definitieve teksten laten controleren door iemand met juridische kennis.
+
+## Fonts en iconen
+
+- Fonts zelf hosten als woff2 in /assets/fonts/ met font-display: swap, maximaal twee families, gekoppeld via --font-family. Geen Google Fonts of andere CDN-afhankelijkheid.
+- Iconen als inline SVG met aria-hidden="true"; nooit icon-fonts.
+
+## Pages CMS bij meerdere pagina's
+
+- Per bewerkbare pagina een eigen entry in .pages.yml. De klant bewerkt tekst en beelden; head, header en footer blijven bij de beheerder.
+
+## Aanvullende regels
+
+- Kerninhoud staat altijd statisch in de HTML; de pagina moet zonder JavaScript volledig leesbaar zijn.
+- FAQ's als native details/summary-elementen.
+- Geen CDN-afhankelijkheden.
+- Toegankelijkheid: skip-link direct na body (href naar id="main" op main), tekstcontrast ruim boven 3:1, randen: decoratief = --color-border, betekenisdragend = --color-border-strong, prefers-reduced-motion respecteren, zichtbare focusstijlen.
+- SEO: JSON-LD-blokken (LocalBusiness en FAQPage) uit dezelfde placeholders vullen als de FAQ-sectie.
+- Eén placeholder-notatie: alles tussen [ ]. Vóór go-live levert zoeken op [ en op "voorbeeld" niets meer op.
+
+## Go-live-checklist
+
+1. Geen [ of "voorbeeld" meer in de bestanden.
+2. JSON-LD gevalideerd.
+3. sitemap.xml, robots.txt en llm.txt bijgewerkt.
+4. Redirects van de oude site getest.
+5. .pages.yml bewust aan- of uitgezet.
+6. Alle head-tags gevuld (canonical, og:url, og:image, og:locale, twitter:card).
 
 ## Werkwijze
 
