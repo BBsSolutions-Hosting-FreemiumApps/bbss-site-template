@@ -134,8 +134,11 @@ a { color: var(--color-primary); }
 
 .site-nav__link--cta { font-weight: 600; }
 
-/* Mobiel: links compacter, de CTA blijft altijd zichtbaar. */
+/* Mobiel: links compacter, de CTA blijft altijd zichtbaar.
+   scroll-padding houdt sectietitels vrij van de sticky header. */
 @media (max-width: 30em) {
+  html { scroll-padding-top: calc(var(--spacing-unit) * 6); }
+
   .site-nav { gap: var(--spacing-unit); }
 
   .site-nav__link { font-size: 0.9em; }
