@@ -12,15 +12,16 @@
   /* Design tokens: kleuren (nieuwe klant: alleen dit blok) */
   --color-primary: #1f5f8b;
   --color-primary-dark: #174a6d;
-  --color-on-primary: #ffffff;   /* tekstkleur op primair: knoppen, accentsecties */
-  --color-accent: #f2a541;
-  --color-on-accent: #1d2733;     /* tekstkleur op accent: donker, want accent is licht */
+  --color-on-primary: #ffffff;   /* tekstkleur op primair: knoppen */
+  --color-accent: #f2a541;        /* lichte accentkleur, alleen met donkere tekst */
+  --color-on-accent: #1d2733;     /* tekstkleur op accent: donker */
   --color-bg: #ffffff;         /* pagina-achtergrond */
   --color-bg-alt: #f5f7f9;     /* afwisselende secties */
   --color-surface: #ffffff;    /* kaarten, panelen, reviews */
   --color-text: #1d2733;
   --color-text-muted: #5b6875;
-  --color-border: #d8dee4;
+  --color-border: #d8dee4;       /* decoratieve randen (kaarten hebben ook schaduw) */
+  --color-border-strong: #7d8894; /* betekenisdragende randen, minimaal 3:1 op wit */
 
   /* Typografie */
   --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -77,7 +78,7 @@ a { color: var(--color-primary); }
   padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
   background-color: var(--color-surface);
   color: var(--color-primary);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-small);
   box-shadow: var(--shadow);
   font-weight: 600;
@@ -123,10 +124,7 @@ a { color: var(--color-primary); }
 .site-nav__link:hover,
 .site-nav__link:focus { color: var(--color-primary); }
 
-.site-nav__link--cta {
-  color: var(--color-primary);
-  font-weight: 600;
-}
+.site-nav__link--cta { font-weight: 600; }
 
 /* Mobiel: links compacter, de CTA blijft altijd zichtbaar.
    Eventueel wikkelt de navigatie naar een tweede regel; horizontale scroll is nooit de bedoeling. */
@@ -160,9 +158,11 @@ a { color: var(--color-primary); }
 
 .section--alt { background-color: var(--color-bg-alt); }
 
+/* Slotsectie (contact/CTA): echte accentkleur met donkere tekst
+   via --color-on-accent (accent is licht, dus nooit witte tekst). */
 .section--accent {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .section__title {
@@ -250,6 +250,20 @@ a { color: var(--color-primary); }
 
 .btn--primary:hover,
 .btn--primary:focus { background-color: var(--color-primary-dark); }
+
+/* Navigatie-CTA: dezelfde knop-classes (btn btn--primary),
+   met compacte padding zodat de header klein blijft;
+   hover/focus expliciet vastgezet op de knopkleuren. */
+.btn.site-nav__link--cta {
+  padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 1.5);
+  color: var(--color-on-primary);
+}
+
+.btn.site-nav__link--cta:hover,
+.btn.site-nav__link--cta:focus {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary-dark);
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
