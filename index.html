@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>[Bedrijfsnaam] — [kernactiviteit in enkele woorden]</title>
-  <meta name="description" content="[Korte omschrijving van het bedrijf en het aanbod, maximaal circa 155 tekens.]">
-  <meta property="og:title" content="[Bedrijfsnaam]">
-  <meta property="og:description" content="[Korte omschrijving.]">
-  <meta property="og:type" content="website">
+  <title>BBs Site Template — Volledige documentatie</title>
+  <meta name="description" content="Documentatie van het BBs Site Template: semantische HTML5, één centraal CSS-bestand en maximale omzetsnelheid naar WordPress/CrocoBuilder.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-header__brand" href="#top">[Bedrijfsnaam]</a>
-      <nav class="site-nav" aria-label="Hoofdnavigatie">
-        <a class="site-nav__link" href="#diensten">Diensten</a>
-        <a class="site-nav__link" href="#over">Over</a>
-        <a class="site-nav__link" href="#faq">Veelgestelde vragen</a>
-        <a class="site-nav__link site-nav__link--cta" href="#contact">Contact</a>
+      <span class="site-header__brand">BBs Site Template</span>
+      <nav class="site-nav" aria-label="Documentatienavigatie">
+        <a class="site-nav__link" href="#pijlers">Pijlers</a>
+        <a class="site-nav__link" href="#structuur">Structuur</a>
+        <a class="site-nav__link" href="#nieuwe-site">Nieuwe site</a>
+        <a class="site-nav__link" href="#crocobuilder">CrocoBuilder</a>
+        <a class="site-nav__link site-nav__link--cta" href="demo.html">Bekijk demo</a>
       </nav>
     </div>
   </header>
@@ -28,64 +26,96 @@
 
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">[Hoofdbelofte in een zinnige zin]</h1>
-        <p class="hero__subtitle">[Korte toelichting: wat doe je en voor wie. Een tot twee zinnen, statisch in de HTML.]</p>
-        <a class="btn btn--primary" href="#contact">Neem contact op</a>
+        <h1 class="hero__title">BBs Site Template</h1>
+        <p class="hero__subtitle">Volledige documentatie van het starter-template voor BBs HTML-sites: semantische HTML5, één centraal CSS-bestand met :root-variabelen en BEM-classes, en maximale omzetsnelheid richting WordPress/CrocoBuilder.</p>
+        <a class="btn btn--primary" href="demo.html">Open de demo-one-pager</a>
       </div>
     </section>
 
-    <section class="section" id="diensten">
+    <section class="section" id="pijlers">
       <div class="container">
-        <h2 class="section__title">Diensten</h2>
+        <h2 class="section__title">De drie pijlers</h2>
         <div class="cards">
           <article class="card">
-            <h3 class="card__title">[Dienst 1]</h3>
-            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <h3 class="card__title">1. Semantische HTML5</h3>
+            <p class="card__text">section, header, nav, article en footer met precies één container-div (Flex of Grid) per onderdeel. Komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen, en met Spectra- en Divi 5-containers.</p>
           </article>
           <article class="card">
-            <h3 class="card__title">[Dienst 2]</h3>
-            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <h3 class="card__title">2. Eén centraal CSS-bestand</h3>
+            <p class="card__text">Alle kleuren, fonts, border-radius en spacing staan bovenaan in :root; elk onderdeel heeft een herbruikbare BEM-class. In CrocoBuilder importeer je het bestand direct in de Global Style Tools, waarna alles visueel bewerkbaar is.</p>
           </article>
           <article class="card">
-            <h3 class="card__title">[Dienst 3]</h3>
-            <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <h3 class="card__title">3. Geen utility-soep</h3>
+            <p class="card__text">Geen Tailwind-lijsten per element en geen inline styles. Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="over">
+    <section class="section section--alt" id="structuur">
       <div class="container">
-        <h2 class="section__title">Over [Bedrijfsnaam]</h2>
-        <p>[Kerninhoud staat altijd statisch in de HTML, ook zonder JavaScript. Vervang deze alinea door het echte verhaal.]</p>
+        <h2 class="section__title">Structuur van de repo</h2>
+        <ul>
+          <li><strong>index.html</strong> — semantische one-pager (hero, diensten, over, FAQ als details/summary, contact) met placeholders tussen blokhaken.</li>
+          <li><strong>css/style.css</strong> — één centraal stijlblad: :root-variabelen bovenaan, BEM-classes (blok__element--modifier).</li>
+          <li><strong>AGENTS.md</strong> — de code-standaard als bron van waarheid voor alle AI-tools; .github/copilot-instructions.md en .cursor/rules/ verwijzen hiernaartoe.</li>
+          <li><strong>.devcontainer/devcontainer.json</strong> — Codespaces opent meteen met een preview-poort (python3 -m http.server 8000).</li>
+          <li><strong>.pages.yml.example</strong> — Pages CMS-config voor klantbewerkingen; hernoemen naar .pages.yml en de GitHub App installeren.</li>
+          <li><strong>llm.txt, robots.txt, 404.html, .gitignore</strong> — verdere huistuin.</li>
+          <li><strong>Branch readme</strong> — deze documentatie. Use this template kopieert alleen main, dus nieuwe sites starten schoon.</li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="section" id="nieuwe-site">
       <div class="container">
-        <h2 class="section__title">Veelgestelde vragen</h2>
+        <h2 class="section__title">Nieuwe site starten, stap voor stap</h2>
+        <ol>
+          <li>Op de template-repo: <strong>Use this template</strong> en hernoem de repo naar de klant of site.</li>
+          <li>Koppel de repo aan <strong>Cloudflare Pages</strong> via de GitHub Git-integratie: geen build-commando, output-map leeg, main = productie, elke branch of PR krijgt een eigen preview-URL.</li>
+          <li>Koppel het domein in de Cloudflare DNS (CNAME naar het Pages-project).</li>
+          <li>Optioneel Pages CMS: .pages.yml.example hernoemen naar .pages.yml, GitHub App installeren, klant per e-mail uitnodigen als collaborator.</li>
+        </ol>
+        <p>Snelle preview via Codespaces of lokaal: python3 -m http.server 8000. Let op: GitHub Pages publiceert een private repo als openbare site; echte klantsites altijd via Cloudflare Pages uitrollen.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="crocobuilder">
+      <div class="container">
+        <h2 class="section__title">Omzetting naar WordPress/CrocoBuilder</h2>
+        <ol>
+          <li><strong>Design system eerst:</strong> importeer de :root-variabelen en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON of MCP).</li>
+          <li><strong>Assets en basisstructuur via Novamira:</strong> afbeeldingen naar de WordPress Media Library, daarna pagina's en eventuele JetEngine CPT's aanmaken.</li>
+          <li><strong>Header, footer en secties via MCP:</strong> header en footer eerst als globale templates via de Theme Builder, daarna per pagina de HTML-secties omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="ai-afspraken">
+      <div class="container">
+        <h2 class="section__title">AI-werkafspraken</h2>
         <div class="faq">
           <details class="faq__item">
-            <summary>[Vraag 1?]</summary>
-            <p class="faq__answer">[Antwoord op vraag 1.]</p>
+            <summary>Welke regels gelden voor AI-tools in deze repo's?</summary>
+            <p class="faq__answer">AGENTS.md is de enige bron van waarheid; Copilot, Cursor, Mistral Code CLI, Cline en Vibe lezen die. Wijzig regels dus alleen daar.</p>
           </details>
           <details class="faq__item">
-            <summary>[Vraag 2?]</summary>
-            <p class="faq__answer">[Antwoord op vraag 2.]</p>
+            <summary>Hoe werken tools samen?</summary>
+            <p class="faq__answer">Nooit twee AI-tools tegelijk op dezelfde repo. Eén klus = één branch; merge pas na controle naar main.</p>
           </details>
           <details class="faq__item">
-            <summary>[Vraag 3?]</summary>
-            <p class="faq__answer">[Antwoord op vraag 3.]</p>
+            <summary>Wat is de vaste AI-werkwijze?</summary>
+            <p class="faq__answer">Eerst een audit (alleen rapporteren), daarna een fix met diff per wijziging; niets pushen zonder akkoord.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="section section--accent" id="contact">
+    <section class="section section--accent" id="start">
       <div class="container">
-        <h2 class="section__title">Contact</h2>
-        <p>[Telefoonnummer, e-mailadres of werkgebied. Werkt zonder JavaScript.]</p>
-        <a class="btn btn--primary" href="mailto:voorbeeld@voorbeeld.nl">Stuur een e-mail</a>
+        <h2 class="section__title">Beginnen</h2>
+        <p>Bekijk de demo-one-pager of ga direct naar de template-repo op GitHub en klik op Use this template.</p>
+        <a class="btn btn--primary" href="demo.html">Naar de demo</a>
       </div>
     </section>
 
@@ -93,8 +123,8 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__text">2026 [Bedrijfsnaam]</p>
-      <p class="site-footer__text">[Optioneel: KvK-nummer, vestigingsplaats of kleine disclaimertekst.]</p>
+      <p class="site-footer__text">BBs Solutions — documentatie bbss-site-template</p>
+      <p class="site-footer__text">Deze pagina staat op de readme-branch; de korte README op main verwijst hiernaartoe.</p>
     </div>
   </footer>
 
