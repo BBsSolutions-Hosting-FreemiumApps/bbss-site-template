@@ -1,0 +1,4 @@
+# Zorgt dat de productiesite niet dubbel geindexeerd wordt naast
+# het klantdomein. Alleen actief op Cloudflare Pages (de *.pages.dev-host).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
