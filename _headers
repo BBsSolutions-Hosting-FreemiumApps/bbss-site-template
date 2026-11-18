@@ -1,3 +1,4 @@
-# Voorkomt dat de productie-site naast het eigen domein ook op *.pages.dev geïndexeerd wordt (geen dubbele content). Branch-previews krijgen van Pages zelf al automatisch noindex.
+# Zorgt dat de productiesite niet dubbel geindexeerd wordt naast
+# het klantdomein. Alleen actief op Cloudflare Pages (de *.pages.dev-host).
 https://:project.pages.dev/*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex
