@@ -15,6 +15,8 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 - Elke klikbare actie krijgt expliciete knop-classes (btn btn--primary), ook de navigatie-CTA. Tekstkleur via de on-tokens.
 - Optioneel reviews-blok tussen diensten en over: klantquotes als figure/blockquote met figcaption.
 - Responsive: op smalle schermen alleen de --space-section-token overschrijven; de navigatie-CTA blijft op mobiel altijd zichtbaar; geen horizontale scrollbalk, ook niet op 360px.
+- Standaard sectieprofiel (one-pager): hero, services, about, faq, contact. Reviews is optioneel en valt als eerste weg bij een limiet van vijf secties; secties worden expliciet meergegeven, niet afgeleid.
+- AI-tools bedenken géén bedrijfsinhoud: ontbrekende bedrijfsgegevens, talen, dienstnamen, FAQ-antwoorden of formuliervelden blijven [placeholders] tot de opdrachtgever ze aanlevert.
 - Astro is bewust geen onderdeel van de v1-basis, maar een logische latere stap voor echte component-hergebruik.
 
 ## Multi-pagina (vanaf de tweede pagina)
@@ -114,6 +116,6 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 ## CrocoBuilder-omzetting (waar van toepassing)
 
 1. Importeer :root-tokens en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP).
-2. Laat Novamira eerst assets naar de WordPress Media Library uploaden en de benodigde pagina's en JetEngine CPT's aanmaken.
-3. Maak header en footer eerst als globale templates via de CrocoBuilder Theme Builder (MCP-koppeling), en zet daarna per pagina de HTML-secties om naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
+2. Laat Novamira eerst assets naar de WordPress Media Library uploaden en de benodigde pagina's aanmaken; JetEngine CPT's alléén als items afzonderlijk beheerd, hergebruikt of gearchiveerd moeten worden (NOVAMIRA.md regel 7).
+3. Maak in de CrocoBuilder Theme Builder eerst het paginatemplate of conditieknooppunt aan met de juiste weergaveconditie, bouw daarna header en footer en wijs ze aan dat template toe, en zet ten slotte per pagina de HTML-secties om naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
 4. De gedetailleerde vertaalregels staan in NOVAMIRA.md; volg die bij elke omzetting.
