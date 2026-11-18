@@ -1,19 +1,21 @@
 /* ==========================================================
    [Bedrijfsnaam] — centraal stijlblad
    EEN CSS-bestand voor de hele site.
-   Alle kleuren, typografie, radius en spacing staan in :root.
+   Alle vormgeving loopt via de design tokens in :root;
+   voor een nieuwe klant pas je alléén het token-blok aan.
    Importeer dit bestand in CrocoBuilder Global Style Tools bij
    omzetting naar WordPress (zie AGENTS.md).
    Classes volgen BEM: blok__element--modifier.
    ========================================================== */
 
 :root {
-  /* Kleuren */
+  /* Design tokens: kleuren (nieuwe klant: alleen dit blok) */
   --color-primary: #1f5f8b;
   --color-primary-dark: #174a6d;
   --color-accent: #f2a541;
-  --color-bg: #ffffff;
-  --color-bg-alt: #f5f7f9;
+  --color-bg: #ffffff;         /* pagina-achtergrond */
+  --color-bg-alt: #f5f7f9;     /* afwisselende secties */
+  --color-surface: #ffffff;    /* kaarten, panelen, reviews */
   --color-text: #1d2733;
   --color-text-muted: #5b6875;
   --color-border: #d8dee4;
@@ -28,8 +30,9 @@
   /* Vorm en ruimte */
   --radius: 12px;
   --radius-small: 8px;
+  --container-max: 72rem;      /* maximale breedte .container */
+  --space-section: 5rem;       /* verticale sectie-ruimte */
   --spacing-unit: 8px;
-  --container-width: 72rem;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
@@ -58,16 +61,34 @@ img { max-width: 100%; height: auto; }
 a { color: var(--color-primary); }
 
 .container {
-  max-width: var(--container-width);
+  max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: calc(var(--spacing-unit) * 2);
 }
+
+/* ---------- Skip-link (toegankelijkheid) ---------- */
+.skip-link {
+  position: absolute;
+  top: -100rem;
+  left: 1rem;
+  z-index: 100;
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 1rem; }
 
 /* ---------- Header en navigatie ---------- */
 .site-header {
   position: sticky;
   top: 0;
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -105,14 +126,19 @@ a { color: var(--color-primary); }
   font-weight: 600;
 }
 
-/* Mobiel: navigatie-CTA verbergen zodat de kop klein blijft */
+/* Mobiel: navigatie-CTA verbergen en links compacter op smalle schermen */
 @media (max-width: 35em) {
   .site-nav__link--cta { display: none; }
 }
 
+@media (max-width: 30em) {
+  .site-nav { gap: var(--spacing-unit); }
+  .site-nav__link { font-size: 0.9em; }
+}
+
 /* ---------- Hero ---------- */
 .hero {
-  padding-block: calc(var(--spacing-unit) * 12);
+  padding-block: calc(var(--space-section) * 1.5);
   background-color: var(--color-bg-alt);
 }
 
@@ -130,7 +156,7 @@ a { color: var(--color-primary); }
 }
 
 /* ---------- Secties ---------- */
-.section { padding-block: calc(var(--spacing-unit) * 10); }
+.section { padding-block: var(--space-section); }
 
 .section--alt { background-color: var(--color-bg-alt); }
 
@@ -154,7 +180,7 @@ a { color: var(--color-primary); }
 
 .card {
   padding: calc(var(--spacing-unit) * 3);
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -163,6 +189,32 @@ a { color: var(--color-primary); }
 .card__title { margin: 0 0 calc(var(--spacing-unit) * 1); }
 
 .card__text { margin: 0; color: var(--color-text-muted); }
+
+/* ---------- Reviews (optioneel blok, weglaten mag) ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.review {
+  margin: 0;
+  padding: calc(var(--spacing-unit) * 3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.review__quote { margin: 0; }
+
+.review__quote p { margin: 0; font-size: 1.05em; }
+
+.review__author {
+  margin: calc(var(--spacing-unit) * 1.5) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9em;
+}
 
 /* ---------- FAQ (native details, geen JS nodig) ---------- */
 .faq { display: grid; gap: calc(var(--spacing-unit) * 1); }
@@ -178,7 +230,10 @@ a { color: var(--color-primary); }
 
 .faq__answer { margin: calc(var(--spacing-unit) * 1.5) 0 0; color: var(--color-text-muted); }
 
-/* ---------- Knoppen ---------- */
+/* ---------- Knoppen ----------
+   Elke klikbare actie krijgt expliciete knop-classes
+   (btn btn--primary), zodat builders een knop-element zien
+   in plaats van een tekstlink. ---------- */
 .btn {
   display: inline-block;
   padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
@@ -210,4 +265,11 @@ a { color: var(--color-primary); }
   margin: 0;
   color: var(--color-text-muted);
   font-size: 0.9em;
+}
+
+/* ---------- Responsive sectie-ruimte ---------- */
+@media (max-width: 40em) {
+  .section { padding-block: calc(var(--space-section) * 0.6); }
+
+  .hero { padding-block: calc(var(--space-section) * 0.9); }
 }
