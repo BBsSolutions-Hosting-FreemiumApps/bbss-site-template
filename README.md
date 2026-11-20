@@ -6,7 +6,7 @@ Dit is het uitgebreide dossier van het starter-template voor BBs HTML-sites. De 
 
 De basis volgt drie pijlers (CrocoBuilder-ready):
 
-1. **Semantische HTML5 zonder onnodige wrappers** — section, header, nav, article en footer met precies één container-div (Flex/Grid) per onderdeel. Komt 1-op-1 overeen met CrocoBuilder Block- en Grid-elementen (en Spectra/Divi 5).
+1. **Semantische HTML5 zonder onnodige wrappers** — section, header, nav, article en footer; secties, header en footer krijgen precies één .container voor de contentbreedte, met daarbinnen alleen een extra Flex- of Grid-div waar de layout dat vereist (.cards, .reviews, .faq). Komt overeen met CrocoBuilder Block- en Grid-elementen (en Spectra/Divi 5).
 2. **Eén centraal CSS-bestand** — alle kleuren, fonts, radius en spacing bovenaan in :root; elk onderdeel een herbruikbare BEM-class. Importeer dit bestand in CrocoBuilder Global Style Tools en alles is visueel bewerkbaar.
 3. **Geen Tailwind-utility-soep of inline styles** — schone component-classes zetten veel sneller om naar visueel bewerkbare stijlregels.
 
@@ -26,7 +26,7 @@ De basis volgt drie pijlers (CrocoBuilder-ready):
 1. Op de template-repo: **Use this template** -> repo vernoemen naar klant of site.
 2. Repo naar Cloudflare Pages: Dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git. Build-commando: geen; output-map: leeg (platte HTML). Production branch: main.
 3. Elke branch of PR krijgt automatisch een preview-URL; alleen main gaat naar productie.
-4. Custom domein: in de Cloudflare DNS een CNAME naar <project>.pages.dev, of de domein-koppeling in het Pages-project.
+4. Custom domein: in de Cloudflare DNS een CNAME naar [project].pages.dev, of de domein-koppeling in het Pages-project.
 5. Optioneel Pages CMS (klant bewerkt zelf): .pages.yml.example hernoemen naar .pages.yml, Pages CMS GitHub App op de repo installeren, klant per e-mail uitnodigen als collaborator. Content en media mag de klant; opbouw en config blijven bij Ben.
 
 Preview in Codespaces (of lokaal): python3 -m http.server 8000 en poort 8000 openen.
@@ -35,13 +35,13 @@ Later richting WordPress? Volg de omzet-workflow hieronder.
 
 ## Omzetting naar WordPress/CrocoBuilder
 
-1. **Design system eerst**: importeer de :root-variabelen en basis-classes in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP) zodat styling direct visueel bewerkbaar is.
+1. **Design system eerst**: importeer het volledige css/style.css (:root-tokens én álle component-classes) in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP) zodat styling direct visueel bewerkbaar is.
 2. **Assets en basisstructuur via Novamira**: afbeeldingen naar de WordPress Media Library, daarna pagina's en eventuele JetEngine CPT's aanmaken.
 3. **Header, footer en secties via MCP**: header en footer eerst als globale templates via de CrocoBuilder Theme Builder, daarna per pagina de HTML-secties omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
 
 ## AI-werkafspraken
 
-- **AGENTS.md** is de enige bron van waarheid voor de code-standaard; Copilot, Cursor, Mistral Code CLI, Cline en Vibe lezen die.
+- **AGENTS.md** is de enige bron van waarheid voor de code-standaard; Mistral Code CLI, GitHub Copilot, Cursor, Vibe CLI, Cline, Devin en Novamira lezen die.
 - Nooit twee AI-tools tegelijk op dezelfde repo.
 - Eerst een audit (alleen rapporteren), daarna een fix met diff per wijziging; niets pushen zonder akkoord.
 - Eén klus = één branch; merge pas na controle.
@@ -49,4 +49,4 @@ Later richting WordPress? Volg de omzet-workflow hieronder.
 ## Snel branchen (zoals deze readme-branch)
 
 Web: klik op de branch-dropdown linksboven, typ de naam, kies Create branch from main.
-Terminal: git checkout -b <naam> en git push -u origin <naam>.
+Terminal: git checkout -b [naam] en git push -u origin [naam].
