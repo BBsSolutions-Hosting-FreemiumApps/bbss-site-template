@@ -23,18 +23,18 @@ Reken alle calc()- en clamp()-waarden uit het aangeleverde css/style.css. Standa
 |---|---|
 | calc(--spacing-unit × 0.5) | 4px (nav-CTA blok-padding) |
 | calc(--spacing-unit × 1) | 8px |
-| calc(--spacing-unit × 1.5) | 12px (notice, skip-link, site-header__inner, btn, faq__answer, review__author) |
+| calc(--spacing-unit × 1.5) | 12px (notice, skip-link, site-header__inner, btn, faq__answer, review__author, nav-CTA inline-padding) |
 | calc(--spacing-unit × 2) | 16px (container padding-inline, gaps) |
 | calc(--spacing-unit × 3) | 24px |
-| --space-section: 5rem | 80px desktop, 48px onder 640px (token-override in @media 40em) |
+| --space-section: 5rem | 80px desktop, 48px t/m 640px (token-override in @media 40em) |
 | .hero: calc(--space-section × 1.5) | 120px desktop, 72px mobiel |
-| --container-max: 72rem | 1152px (contentbreedte van het template) |
+| --container-max: 72rem | 1152px maximale breedte inclusief padding-inline 16px (netto contentbreedte 1120px) |
 | --radius / --radius-small | 12px / 8px |
 | --shadow | 0 2px 8px rgba(0,0,0,.08) |
 | clamp h1 | 32px mobiel tot 48px desktop |
 | clamp h2 | 24px mobiel tot 32px desktop |
 | .hero__subtitle | 18px (1.125rem), max-width 45rem (720px) |
-| --line-height | 1.6 (hero-titels 1.2-1.25) |
+| --line-height | 1.6 (h1-titels .hero__title/.page-header__title 1.2, .section__title 1.25) |
 
 **Breakpoints:** de CSS gebruikt 30em (480px, nav-vercompacting) en 40em (640px, token-override). Stelt de builder custom breakpoints in op 480/640px; kan dat niet, gebruik dan de dichtstbijzijnde builder-breakpoint (meestal 768px) en controleer het resultaat visueel.
 
@@ -53,13 +53,13 @@ Focusstijlen lopen op :focus; controleer na omzetting of de builder-states (norm
 
 Auto-fit en minmax() kunnen niet als waarde in de invoervelden van een visuele builder; CrocoBuilder Grid ondersteunt wél een handmatige kolomdefinitie via CSS Grid-sporen. Per sectie:
 
-- **3 kaarten** (.cards, .reviews): 3 kolommen desktop, 2 kolommen vanaf ~640px, 1 kolom mobiel (auto-fit minmax(16rem, 1fr) geeft deze tussenstand). Kan de builder maar twee stappen: 3 desktop / 1 mobiel en het verschil expliciet accepteren.
+- **3 kaarten** (.cards, .reviews): 3 kolommen vanaf ~832px, 2 kolommen vanaf ~560px, 1 kolom daaronder (auto-fit minmax(16rem, 1fr) geeft deze tussenstand). Kan de builder maar twee stappen: 3 desktop / 1 mobiel en het verschil expliciet accepteren.
 - **2 kaarten**: 2 kolommen desktop, 1 kolom mobiel.
 - **Gaps**: .cards en .reviews 16px, .faq 8px (komt uit de classes; niet opnieuw als builder-getal invullen).
 
 ## 4. Secties, container en data-section-attributen
 
-- **.container** is geen per-element class maar de containerinstelling van het template: contentbreedte 1152px, padding-inline 16px. Stel dat één keer in; herhaal de class niet per Block.
+- **.container** is geen per-element class maar de containerinstelling van het template: maximale breedte 1152px inclusief padding-inline 16px (netto contentbreedte 1120px). Stel dat één keer in; herhaal de class niet per Block.
 - Elke sectie draagt een anker-id (ook de hero: id="hero") én een **data-section-attribuut** met het sectielabel. Gebruik het label als naam van het CrocoBuilder-blok. Elke sectie wordt een **Block met tag section**; het oorspronkelijke id en de classes komen mee als blokattributen. Ondersteunt de builder geen vrij data-*-veld, dan vervalt data-section zonder gevolg: het is conversiehulp, id en classes zijn de blijvende ankers.
 - Kaarten binnen een sectie komen in een Grid-element, elke kaart apart als Block met tag article (of figure).
 - Vaste labels: hero, services, reviews, about, faq, contact (like-for-like); page-header (paginakop-blok); text (tekstblok); team (team-grid); pricing (prijstabel/-kaarten); gallery (afbeeldingen-grid met lightbox); cta (CTA-banner); posts (blog-/berichtengrid, JetEngine-loop indien regel 7); form (JetFormBuilder, geplaatst volgens regel 5); map (kaart-blok, embed volgens de klik-om-te-laden-regel).
