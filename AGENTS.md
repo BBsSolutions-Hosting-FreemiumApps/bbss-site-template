@@ -110,6 +110,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 ## Werkwijze
 
 - Eén klus = één branch; merge pas naar main na controle.
+- De readme-branch bevat alleen documentatie en demo; sitemap.xml.example, _redirects.example, .clinerules en .vscode/tasks.json bestaan bewust alleen op main en worden niet gesynchroniseerd. De zeven gesyncte bestanden (css/style.css, 404.html, .pages.yml.example, llm.txt, AGENTS.md, NOVAMIRA.md, robots.txt) zijn identiek tussen de branches.
 - Eerst een audit (alleen rapporteren), daarna een fix met diff per wijziging; niets pushen zonder akkoord.
 - Nooit twee AI-tools tegelijk actief op dezelfde repo.
 
