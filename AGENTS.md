@@ -21,7 +21,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 ## Multi-pagina (vanaf de tweede pagina)
 
-- Vaste structuur: /<pagina>/index.html met kebab-case namen.
+- Vaste structuur: /[pagina]/index.html met kebab-case namen.
 - Alle interne links en assets root-relatief (/css/style.css, /#contact); links zonder .html (Cloudflare Pages stuurt de .html-versie door, dus met extensie kost elke klik een extra redirect). Root-relatieve paden werken niet via file://, preview dus altijd via een http-server.
 - De actieve link krijgt aria-current="page".
 - Header en footer staan tussen vaste commentaar-markers (header:start/header:end, footer:start/footer:end) en zijn op elke pagina identiek (op aria-current na). Wijzig ze altijd op alle pagina's tegelijk; één AI-tool past anders maar één pagina aan.
@@ -32,7 +32,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 - Inhoudelijke beelden altijd als img met width en height; de alt-tekst beschrijft wat het beeld doet; decoratieve beelden krijgen alt="".
 - loading="lazy", behalve de hero-afbeelding (fetchpriority="high").
 - Formaat WebP, maximaal circa 2000px breed; bestanden in /assets/img/ met beschrijvende namen (die worden de titels in de Media Library).
-- figure met figcaption alleen bij een echt inhoudelijk onderschrift; de hero-afbeelding komt als <img class="hero__media">.
+- figure met figcaption alleen bij een echt inhoudelijk onderschrift.
 
 ## Formulieren (regel; niet standaard in het template)
 
@@ -96,11 +96,11 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 - Geen CDN-afhankelijkheden.
 - Toegankelijkheid: skip-link direct na body (href naar id="main" op main), tekstcontrast ruim boven 3:1, randen: decoratief = --color-border, betekenisdragend = --color-border-strong, prefers-reduced-motion respecteren, zichtbare focusstijlen.
 - SEO: JSON-LD-blokken (LocalBusiness en FAQPage) uit dezelfde placeholders vullen als de FAQ-sectie.
-- Eén placeholder-notatie: alles tussen [ ]. Vaste lijst die [placeholder] blijft tot de opdrachtgever het aanlevert: bedrijfsgegevens, tweede taal en taalwissel-teksten, dienstnamen en FAQ-inhoud, formuliervelden, eigen fonts, FAQ-openstand bij start. Vóór go-live levert zoeken op [ en op "voorbeeld" niets meer op.
+- Eén placeholder-notatie: alles tussen [ ]. Vaste lijst die [placeholder] blijft tot de opdrachtgever het aanlevert: bedrijfsgegevens, tweede taal en taalwissel-teksten, dienstnamen en FAQ-inhoud, formuliervelden, eigen fonts, FAQ-openstand bij start. Vóór go-live levert zoeken op [ en op "voorbeeld" in de sitebestanden niets meer op (AGENTS.md en NOVAMIRA.md vallen erbuiten).
 
 ## Go-live-checklist
 
-1. Geen [ of "voorbeeld" meer in de bestanden.
+1. Geen [ of "voorbeeld" meer in de sitebestanden (*.html, css/style.css, llm.txt, robots.txt, sitemap.xml, .pages.yml); AGENTS.md en NOVAMIRA.md vallen erbuiten.
 2. JSON-LD gevalideerd.
 3. sitemap.xml, robots.txt en llm.txt bijgewerkt.
 4. Redirects van de oude site getest.

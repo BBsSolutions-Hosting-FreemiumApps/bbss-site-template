@@ -4,6 +4,6 @@
      bedankpagina). Zie AGENTS.md, sectie "Sitemap, robots en preview-URL's". -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sitedomein.nl/</loc>
+    <loc>[https://sitedomein.nl/]</loc>
   </url>
 </urlset>
