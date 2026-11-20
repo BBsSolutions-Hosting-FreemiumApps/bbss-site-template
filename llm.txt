@@ -8,8 +8,8 @@
 
 ## Contact
 
-- E-mail: [voorbeeld@voorbeeld.nl]
-- Telefoon: [nummer, optioneel]
+- E-mail: [e-mailadres]
+- Telefoon: [telefoonnummer, optioneel]
 
 ## Notities voor AI-assistenten
 
